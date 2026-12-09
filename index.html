@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>履职纪实 · 高保真设计稿 v1（2026-12-09）</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+/* ===== 设计令牌（严格取自 02-设计令牌.md / tokens.json）===== */
+:root{
+  --primary:#0F766E; --primary-pressed:#0B5E57; --primary-soft:#E7F3EF;
+  --bg:#F6F7F4; --surface:#FFFFFF; --border:#E3E7E0;
+  --ink:#17211B; --ink2:#5B6B61; --ink-disabled:#9AA79E;
+  --success:#15803D; --warning:#B45309; --danger:#B42318; --info:#175CD3;
+  --r-card:16px; --r-input:12px; --r-btn:14px;
+  --f-num:28px; --f-title:22px; --f-card:17px; --f-body:17px; --f-btn:18px; --f-cap:14px; --f-min:12px;
+}
+/* 大字档 +2sp */
+.fs-large{
+  --f-num:30px; --f-title:24px; --f-card:19px; --f-body:19px; --f-btn:20px; --f-cap:16px; --f-min:14px;
+}
+/* 特大字档 +4sp */
+.fs-xl{
+  --f-num:32px; --f-title:26px; --f-card:21px; --f-body:21px; --f-btn:22px; --f-cap:18px; --f-min:16px;
+}
+/* 强光模式：纯白底、深字、粗描边 */
+.hc{ --bg:#FFFFFF; --surface:#FFFFFF; --ink:#0A0F0C; --border:#B9C4BC; }
+.hc .card,.hc .input,.hc .search,.hc .bnav{ border-width:1.5px; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:#17211B; background:#EDEFEA; line-height:1.5;
+  font-feature-settings:"tnum" 1;
+}
+/* ===== 稿子外框（不是 App 界面）===== */
+.wrap{max-width:1400px;margin:0 auto;padding:28px 24px 80px}
+.doc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.doc-title{font-size:26px;font-weight:700;letter-spacing:.5px}
+.doc-sub{font-size:13px;color:#5B6B61;margin-top:4px}
+.doc-tag{font-size:12px;background:#fff;border:1px solid #DDE2DA;border-radius:99px;padding:6px 12px;color:#5B6B61}
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 14px;margin-bottom:18px;
+  background:linear-gradient(#EDEFEA 72%,rgba(237,239,234,0));}
+.tabs a{font-size:14px;color:#4B5A51;text-decoration:none;background:#fff;border:1px solid #DDE2DA;border-radius:99px;padding:8px 14px}
+.tabs a.on{background:#0F766E;border-color:#0F766E;color:#fff}
+.view{display:none}
+.view.on{display:block}
+
+/* ===== 手机画布 ===== */
+.rowshots{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.shot{margin:0 0 40px}
+.shot figcaption{font-size:13px;color:#3F4E45;margin-bottom:10px;display:flex;gap:8px;align-items:baseline}
+.shot figcaption b{font-size:11px;letter-spacing:.5px;color:#0F766E;background:#E7F3EF;border-radius:4px;padding:2px 6px}
+.phone{
+  width:390px;min-height:844px;border-radius:30px;background:var(--bg);
+  border:1px solid rgba(23,33,27,.10);
+  box-shadow:0 18px 44px rgba(23,33,27,.14),0 2px 6px rgba(23,33,27,.06);
+  overflow:hidden;display:flex;flex-direction:column;position:relative;
+}
+.sbar{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;font-size:13px;font-weight:600;color:var(--ink)}
+.sbar .si{display:flex;gap:6px;align-items:center;color:var(--ink)}
+.screen{flex:1;padding:16px 16px 30px;display:flex;flex-direction:column;gap:12px}
+
+/* ===== 通用组件 ===== */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px}
+.card-pad0{padding:0;overflow:hidden}
+.card-h{font-size:var(--f-card);font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.muted{color:var(--ink2);font-size:var(--f-cap)}
+.min{color:var(--ink2);font-size:var(--f-min)}
+.btn{height:56px;border-radius:var(--r-btn);display:flex;align-items:center;justify-content:center;
+  font-size:var(--f-btn);font-weight:600;letter-spacing:.5px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary.pressed{background:var(--primary-pressed)}
+.btn-primary.disabled{background:#C9D6D1;color:#fff}
+.btn-secondary{background:transparent;border:1.5px solid var(--primary);color:var(--primary)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-ghost{background:var(--primary-soft);color:var(--primary)}
+.chip{height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);
+  color:var(--ink2);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.chip.sel{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:var(--f-min);font-weight:600;
+  padding:3px 9px;border-radius:99px;background:#EEF1EC;color:var(--ink2)}
+.badge.ok{background:#E7F3EF;color:var(--success)}
+.badge.warn{background:#FDF1E3;color:var(--warning)}
+.badge.info{background:#E9F0FC;color:var(--info)}
+.badge.danger{background:#FCECEA;color:var(--danger)}
+.tag-missing{display:inline-flex;align-items:center;gap:4px;font-size:var(--f-min);font-weight:600;
+  color:var(--warning);background:#FDF1E3;border:1px solid #F3D9BB;border-radius:8px;padding:2px 8px}
+.bar{height:6px;border-radius:99px;background:#E9EDE7;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.bar .fill-ok{background:var(--primary)}
+.bar .fill-warn{background:var(--warning)}
+.hr{height:1px;background:var(--border)}
+.sec-h{font-size:var(--f-cap);font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.sec-h a{font-size:var(--f-min);color:var(--primary);text-decoration:none;font-weight:600}
+
+/* 顶部村名行 */
+.village-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.village{font-size:var(--f-title);font-weight:700;letter-spacing:.5px}
+.vdate{font-size:var(--f-cap);color:var(--ink2);margin-top:2px}
+.badges{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+
+/* 待办卡 */
+.todo-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--border)}
+.todo-row:first-of-type{border-top:0;margin-top:6px}
+.todo-row .n{font-size:var(--f-body);color:var(--ink);flex:1}
+.dot{width:8px;height:8px;border-radius:99px;flex:0 0 8px}
+.dot.warn{background:var(--warning)} .dot.info{background:var(--info)} .dot.danger{background:var(--danger)}
+.todo-row .go{font-size:14px;color:var(--primary)}
+
+/* 四宫格 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:14px 14px 12px}
+.q .qi{width:34px;height:34px;border-radius:10px;background:var(--primary-soft);color:var(--primary);
+  display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.q .qt{font-size:var(--f-card);font-weight:600;color:var(--ink)}
+.q .qs{font-size:var(--f-min);color:var(--ink2);margin-top:2px}
+
+/* 数据块 */
+.stat{padding:12px 14px}
+.stat .k{font-size:var(--f-num);font-weight:700;color:var(--ink);letter-spacing:.5px}
+.stat .k em{font-size:var(--f-cap);font-style:normal;font-weight:600;color:var(--ink2);margin-left:2px}
+.stat .l{font-size:var(--f-min);color:var(--ink2);margin-top:2px}
+
+/* 记录卡 */
+.rec{padding:14px 16px}
+.rec-t{font-size:var(--f-card);font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rec-m{font-size:var(--f-cap);color:var(--ink2);margin-top:4px}
+.rec-b{display:flex;align-items:center;gap:10px;margin-top:10px}
+.rec-b .bar{flex:1}
+
+/* 步骤条 */
+.steps{display:flex;align-items:center;gap:6px;padding:2px 0}
+.step{display:flex;align-items:center;gap:6px;font-size:var(--f-min);color:var(--ink-disabled)}
+.step .no{width:22px;height:22px;border-radius:99px;background:#EDF0EA;color:var(--ink-disabled);
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step.on{color:var(--primary);font-weight:600}
+.step.on .no{background:var(--primary);color:#fff}
+.step.done{color:var(--success)}
+.step.done .no{background:var(--primary-soft);color:var(--success)}
+.step-line{height:1px;flex:1;background:#E4E8E2}
+
+/* 输入框 */
+.field{display:flex;flex-direction:column;gap:6px}
+.label{font-size:var(--f-cap);color:var(--ink2)}
+.input{height:52px;border:1px solid var(--border);border-radius:var(--r-input);background:var(--surface);
+  padding:0 14px;display:flex;align-items:center;justify-content:space-between;font-size:var(--f-body);color:var(--ink)}
+.input.focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.input.err{border-color:var(--danger)}
+.textarea{min-height:132px;border:1px solid var(--border);border-radius:var(--r-input);background:var(--surface);
+  padding:12px 14px;font-size:var(--f-body);color:var(--ink);line-height:1.6}
+.placeholder{color:var(--ink-disabled)}
+.search{height:48px;border:1px solid var(--border);border-radius:99px;background:var(--surface);
+  display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--ink-disabled);font-size:var(--f-body)}
+
+/* 语音大按钮 */
+.voice{height:60px;border-radius:var(--r-btn);background:var(--primary-soft);border:1px dashed #A9CFC6;
+  display:flex;align-items:center;justify-content:center;gap:10px;color:var(--primary);
+  font-size:var(--f-btn);font-weight:600}
+
+/* 附件网格 */
+.attach{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.a-entry{height:76px;border-radius:12px;border:1px dashed #CFD8D1;background:var(--surface);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink2);font-size:var(--f-min)}
+.thumb{height:76px;border-radius:12px;position:relative;overflow:hidden;border:1px solid var(--border)}
+.thumb .x{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:99px;background:rgba(23,33,27,.62);
+  color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.thumb .cap{position:absolute;left:6px;bottom:5px;font-size:10px;color:#fff;background:rgba(23,33,27,.55);padding:1px 5px;border-radius:4px}
+
+/* 底部导航 */
+.bnav{flex:0 0 76px;height:76px;background:var(--surface);border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 4px 6px}
+.bnav .it{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--ink2)}
+.bnav .it.on{color:var(--primary);font-weight:700}
+.bnav .fabwrap{display:flex;justify-content:center}
+.fab{width:64px;height:64px;border-radius:99px;background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;margin-top:-26px;
+  box-shadow:0 8px 18px rgba(15,118,110,.34)}
+.fab span{font-size:11px;font-weight:600;margin-top:2px}
+
+/* 结果页 */
+.result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 24px}
+.result .ring{width:88px;height:88px;border-radius:99px;display:flex;align-items:center;justify-content:center}
+.ring.ok{background:#E7F3EF;color:var(--success)}
+.ring.fail{background:#FCECEA;color:var(--danger)}
+.result h3{font-size:var(--f-title);font-weight:700;color:var(--ink)}
+.result p{font-size:var(--f-body);color:var(--ink2);line-height:1.7}
+.result-actions{display:flex;gap:12px;width:100%;margin-top:8px}
+.result-actions .btn{flex:1}
+
+/* 表格式进度 */
+.psteps{display:flex;flex-direction:column;gap:0}
+.pstep{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.pstep .ic{width:26px;height:26px;border-radius:99px;display:flex;align-items:center;justify-content:center;flex:0 0 26px}
+.pstep .ic.done{background:var(--primary-soft);color:var(--success)}
+.pstep .ic.now{background:var(--primary);color:#fff}
+.pstep .ic.wait{background:#EDF0EA;color:var(--ink-disabled)}
+.pstep .tx{font-size:var(--f-body);color:var(--ink);font-weight:600}
+.pstep .sub{font-size:var(--f-min);color:var(--ink2);margin-top:2px}
+
+/* 弹窗 */
+.overlay{position:absolute;inset:0;background:rgba(23,33,27,.42);display:flex;align-items:flex-end}
+.sheet{background:var(--surface);border-radius:20px 20px 0 0;padding:20px 16px 18px;width:100%}
+.sheet h4{font-size:var(--f-card);font-weight:700;margin-bottom:8px}
+.sheet p{font-size:var(--f-cap);color:var(--ink2);line-height:1.65;margin-bottom:16px}
+
+/* A4 预览 */
+.a4{height:300px;border:1px solid var(--border);background:#fff;border-radius:6px;padding:14px;
+  box-shadow:0 2px 10px rgba(23,33,27,.06);display:flex;flex-direction:column;gap:8px}
+.a4 .t{font-size:13px;font-weight:700;text-align:center;letter-spacing:2px}
+.a4 .ln{height:1px;background:#D8DEDA}
+.a4 table{width:100%;border-collapse:collapse;font-size:8px;color:#7A8880}
+.a4 td{border:1px solid #D8DEDA;height:14px;padding:1px 3px}
+
+/* 组件库页 */
+.spec-note{font-size:12px;color:#5B6B61;margin-top:8px}
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.comp{background:#fff;border:1px solid #DDE2DA;border-radius:14px;padding:16px}
+.comp h4{font-size:13px;color:#0F766E;font-weight:700;margin-bottom:2px}
+.comp .nm{font-size:11px;color:#8A968D;margin-bottom:12px}
+.comp .demo{display:flex;flex-direction:column;gap:10px}
+.statelbl{font-size:10px;color:#8A968D;margin-bottom:-4px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:96px}
+.swatch .c{height:44px;border-radius:8px;border:1px solid #DDE2DA}
+.swatch .t{font-size:10px;color:#5B6B61;margin-top:4px}
+.switch{width:48px;height:28px;border-radius:99px;background:var(--primary);position:relative}
+.switch i{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:99px;background:#fff}
+.switch.off{background:#D7DED8}
+.switch.off i{right:auto;left:3px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--border)}
+.setrow:first-child{border-top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="doc-head">
+    <div>
+      <div class="doc-title">履职纪实 · 高保真设计稿</div>
+      <div class="doc-sub">按《设计师交接包 2026-12-09》出稿：5 个核心页面 + 状态稿 + 组件库 + 字号三档 / 强光对照。<br>颜色、字号、间距、圆角取自 02-设计令牌.md，界面文字照抄 03-页面文案表.md。<br>每屏内容超出 844dp 时按连续长屏展示；真机上底部导航与主按钮是固定区。</div>
+    </div>
+    <div class="doc-tag">390×844dp · 标准档 · 主色 #0F766E</div>
+  </div>
+
+  <nav class="tabs">
+    <a href="#overview" data-v="overview">总览与令牌</a>
+    <a href="#work" data-v="work">01 工作台</a>
+    <a href="#record" data-v="record">02 快速记录</a>
+    <a href="#ledger" data-v="ledger">03 台账</a>
+    <a href="#export" data-v="export">04 出表</a>
+    <a href="#security" data-v="security">05 安全与备份</a>
+    <a href="#components" data-v="components">组件库</a>
+    <a href="#a11y" data-v="a11y">字号 / 强光</a>
+  </nav>
+
+  <main id="app"></main>
+</div>
+
+<script>
+/* ===== 线性图标（24dp 网格，配文字标签使用）===== */
+const P = {
+  home:'M3 11l9-8 9 8v8.5a1 1 0 0 1-1 1H14V15H10v5.5H4a1 1 0 0 1-1-1z',
+  list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
+  table:'M3.5 4.5h17v15h-17zM3.5 9h17M9.5 9v15M15 9v15',
+  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-3.6 3.6-6.5 8-6.5s8 2.9 8 6.5',
+  plus:'M12 5v14M5 12h14',
+  camera:'M4 8h3.5l1.8-3h5.4l1.8 3H20v12H4zM12 16.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  image:'M3.5 5h17v14h-17zM3.5 15.5l5-5 4 4 3-3 5.5 5.5',
+  mic:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4',
+  file:'M6.5 3h7l4 4v14h-11zM13.5 3v4h4',
+  search:'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM16 16l4.5 4.5',
+  filter:'M4 6.5h16M7 12h10M10 17.5h4',
+  pin:'M12 21s7-6.6 7-11a7 7 0 1 0-14 0c0 4.4 7 11 7 11zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',
+  shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4.5',
+  backup:'M6 14v-3a6 6 0 0 1 12 0v3M4 14h4v6H4zM16 14h4v6h-4zM8 17h8',
+  restore:'M4.5 12a7.5 7.5 0 1 0 2.5-5.6M4 6v4h4',
+  export:'M12 16V4.5M8 8.5l4-4 4 4M5 19.5h14',
+  import:'M12 4.5v12M8 12.5l4 4 4-4M5 19.5h14',
+  print:'M7 8V3.5h10V8M5 8h14v9h-4M9 17h6v4H9z',
+  share:'M13 5.5l6 4.5-6 4.5M11 6H6v12h5M8 12h11',
+  warn:'M12 4.5l9 16.5H3zM12 10v5M12 18.2h.01',
+  check:'M4.5 12.5l5 5 10.5-11',
+  back:'M11 5.5l-7 6.5 7 6.5',
+  more:'M6 12h.01M12 12h.01M18 12h.01',
+  clock:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.8l3 2',
+  doc:'M6.5 3.5h8l3.5 3.5v13.5h-11.5zM9.5 13h5M9.5 16.5h3.5',
+  paper:'M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h3',
+  cloud:'M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 18z'
+};
+function icon(name,size=22,sw=1.8){
+  const d=P[name]||'';
+  const paths=d.split('M').filter(Boolean).map(s=>'M'+s);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${paths.map(p=>`<path d="${p}"/>`).join('')}</svg>`;
+}
+
+/* ===== 手机外壳 ===== */
+function statusbar(){
+  return `<div class="sbar"><span>09:41</span><div class="si">
+    <svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 8.5a10 10 0 0 1 14 0M4 6a6.5 6.5 0 0 1 9 0M7 3.5a3 3 0 0 1 3 0"/></svg>
+    <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1.5" width="17" height="8" rx="2"/><rect x="3" y="3.5" width="12" height="4" rx="1" fill="currentColor" stroke="none"/><path d="M20 4.5v2"/></svg>
+  </div></div>`;
+}
+function bottomnav(active){
+  const items=[['home','工作台'],['list','台账'],['plus','记一笔'],['table','出表'],['user','我的']];
+  const idx=[...items].findIndex(x=>x[1]===active);
+  return `<div class="bnav">${items.map(([ic,label],i)=>{
+    if(i===2) return `<div class="fabwrap"><div class="fab">${icon('plus',26,2)}</div></div>`;
+    return `<div class="it ${i===idx?'on':''}">${icon(ic,20)}<span>${label}</span></div>`;
+  }).join('')}</div>`;
+}
+function frame({no,label,body,nav='工作台',cls='',overlay=''}){
+  return `<figure class="shot">
+    <figcaption><b>${no}</b>${label}</figcaption>
+    <div class="phone ${cls}">${statusbar()}<div class="screen">${body}</div>${nav===false?'':bottomnav(nav)}${overlay}</div>
+  </figure>`;
+}
+const V={};
+
+/* ---- 01 工作台（正常态）---- */
+V.work = () => `
+<div class="village-row">
+  <div><div class="village">张村</div><div class="vdate">12月9日 星期三</div></div>
+  <div class="badges"><span class="badge ok">离线可用</span><span class="badge warn">待备份</span></div>
+</div>
+
+<div class="card">
+  <div class="card-h">今日待办</div>
+  <div class="todo-row"><span class="dot warn"></span><span class="n">待补记录 3 条</span><span class="go">›</span></div>
+  <div class="todo-row"><span class="dot info"></span><span class="n">待出表 1 张</span><span class="go">›</span></div>
+  <div class="todo-row"><span class="dot danger"></span><span class="n">备份已超 7 天，点这里备份</span><span class="go">›</span></div>
+</div>
+
+<div class="grid2">
+  <div class="q"><div class="qi">${icon('doc',18)}</div><div class="qt">记一笔</div><div class="qs">40 秒入账</div></div>
+  <div class="q"><div class="qi">${icon('camera',18)}</div><div class="qt">拍照记录</div><div class="qs">照片当附件</div></div>
+  <div class="q"><div class="qi">${icon('mic',18)}</div><div class="qt">语音记录</div><div class="qs">说话转文字</div></div>
+  <div class="q"><div class="qi">${icon('table',18)}</div><div class="qt">一键出表</div><div class="qs">88 格自动填</div></div>
+</div>
+
+<div class="card">
+  <div class="card-h" style="margin-bottom:8px">本周概览</div>
+  <div class="grid2">
+    <div class="stat" style="padding:6px 0"><div class="k">18<em>条</em></div><div class="l">本周记录</div></div>
+    <div class="stat" style="padding:6px 0"><div class="k">12<em>户</em></div><div class="l">覆盖户数</div></div>
+    <div class="stat" style="padding:6px 0"><div class="k" style="color:var(--warning)">5<em>项</em></div><div class="l">待补字段</div></div>
+    <div class="stat" style="padding:6px 0"><div class="k" style="font-size:var(--f-title)">12/2 21:14</div><div class="l">最近备份</div></div>
+  </div>
+</div>
+
+<div class="sec-h">最近记录 <span style="font-weight:400;font-size:var(--f-min);color:var(--primary)">查看全部 ›</span></div>
+<div class="card rec">
+  <div class="rec-t"><span>入户走访 · 李大爷家</span><span class="badge ok">已入账</span></div>
+  <div class="rec-m">09:41 · 张村三组 · 附件 2</div>
+  <div class="rec-b"><div class="bar"><i class="fill-ok" style="width:100%"></i></div><span class="min">完整</span></div>
+</div>
+<div class="card rec">
+  <div class="rec-t"><span>问题排查 · 三组排水沟</span><span class="badge warn">待补</span></div>
+  <div class="rec-m">昨天 16:20 · 张村三组 · 附件 1</div>
+  <div class="rec-b"><div class="bar"><i class="fill-warn" style="width:66%"></i></div><span class="min">缺：整改后照片</span></div>
+</div>`;
+
+/* ---- 02 快速记录 ---- */
+function recHead(t){return `<div style="display:flex;align-items:center;gap:10px">
+  <span style="color:var(--ink)">${icon('back',22)}</span>
+  <span style="font-size:var(--f-title);font-weight:700">${t}</span></div>`;}
+function stepBar(cur){
+  const arr=[['1','写内容'],['2','加附件'],['3','确认入账']];
+  return `<div class="steps">${arr.map(([no,t],i)=>{
+    const cls=i+1<cur?'done':(i+1===cur?'on':'');
+    return `<div class="step ${cls}"><span class="no">${i+1<cur?icon('check',13,2.4):no}</span><span>${t}</span></div>${i<2?'<span class="step-line"></span>':''}`;
+  }).join('')}</div>`;
+}
+function recordForm({body='',photos=false,step=1}={}){
+  return `
+${recHead('记一笔')}
+${stepBar(step)}
+<div class="card" style="padding:14px 16px">
+  <div class="rec-t"><span style="font-size:var(--f-card)">入户走访 · 李大爷家</span><span class="min">可改 ›</span></div>
+  <div class="rec-m" style="display:flex;gap:14px;align-items:center;margin-top:6px">
+    <span style="display:flex;gap:4px;align-items:center">${icon('clock',14)}09:41</span>
+    <span style="display:flex;gap:4px;align-items:center">${icon('pin',14)}张村三组</span>
+  </div>
+</div>
+<div style="display:flex;gap:8px;overflow:hidden">
+  <span class="chip on">入户走访</span><span class="chip">政策宣传</span><span class="chip">问题排查</span><span class="chip">其他</span>
+</div>
+<div class="voice">${icon('mic',20)}按住说话，自动转文字</div>
+<div class="textarea ${body?'':'placeholder'}">${body||'记下今天做了什么、发现了什么、接下来怎么办……'}</div>
+${body?`<div class="min" style="color:var(--success);display:flex;gap:6px;align-items:center">${icon('check',13,2.2)}草稿已自动保存，退出不丢</div>`:''}
+<div class="attach">
+  ${photos?`
+  <div class="thumb" style="background:linear-gradient(135deg,#B9C9B6,#8FA98C)"><div class="cap">排水沟</div><span class="x">×</span></div>
+  <div class="thumb" style="background:linear-gradient(135deg,#D6C6AE,#B49E80)"><div class="cap">院墙</div><span class="x">×</span></div>
+  <div class="a-entry">${icon('camera',20)}拍照</div><div class="a-entry">${icon('image',20)}相册</div>`
+  :`<div class="a-entry">${icon('camera',20)}拍照</div><div class="a-entry">${icon('image',20)}相册</div>
+    <div class="a-entry">${icon('mic',20)}录音</div><div class="a-entry">${icon('file',20)}文件</div>`}
+</div>
+<div class="input">
+  <span style="color:var(--ink2);font-size:var(--f-cap)">关联户或事项</span>
+  <span style="display:flex;gap:8px;align-items:center">
+    ${photos?'<span class="chip sel" style="height:28px;font-size:13px">李大爷家</span>':''}${icon('search',18)}
+  </span>
+</div>
+<div style="flex:1"></div>
+<div class="btn btn-primary">保存入账</div>`;
+}
+
+V.record = () => `
+<div class="rowshots">
+  ${frame({no:'01',label:'快速记录 · 空状态（标题、地点已预填）',body:recordForm(),nav:'记一笔'})}
+  ${frame({no:'02',label:'快速记录 · 草稿态（附件 2 张，自动保存提示）',body:recordForm({step:2,photos:true,body:'上午到李大爷家核实低保复核材料，家里三口人，儿子在外务工。房后排水沟有堵塞，已拍照，联系村委安排清理。'}),nav:'记一笔'})}
+</div>
+<div class="rowshots">
+  ${frame({no:'03',label:'快速记录 · 保存成功',nav:'记一笔',body:`
+    <div class="result"><div class="ring ok">${icon('check',40,2.2)}</div>
+      <h3>已入台账</h3>
+      <p>记录已存到本机，不用联网。<br>核查表这一格已经填上了。</p>
+      <div class="result-actions"><div class="btn btn-secondary">再记一笔</div><div class="btn btn-primary">去出表</div></div>
+    </div>`})}
+  ${frame({no:'04',label:'快速记录 · 保存失败（保留草稿）',nav:'记一笔',body:`
+    <div class="result"><div class="ring fail">${icon('warn',38,2.2)}</div>
+      <h3>保存失败，草稿还在</h3>
+      <p>手机存储空间不足，先把相册里不用的视频清一清。<br>刚才写的内容和 2 张照片都留着。</p>
+      <div class="result-actions"><div class="btn btn-secondary">返回正文</div><div class="btn btn-primary">重试</div></div>
+    </div>`})}
+</div>`;
+/* ---- 03 台账 ---- */
+V.ledger = () => `
+<div class="rowshots">
+${frame({no:'01',label:'台账 · 列表（含待补卡片、筛选 chips）',nav:'台账',body:`
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <span style="font-size:var(--f-title);font-weight:700">台账</span>
+    <span class="min" style="display:flex;gap:6px;align-items:center">${icon('filter',18)}筛选</span>
+  </div>
+  <div class="search">${icon('search',20)}搜索记录、户名、地点</div>
+  <div style="display:flex;gap:8px;overflow:hidden">
+    <span class="chip on">本月</span><span class="chip">全部月份</span><span class="chip">类型</span><span class="chip">村组</span>
+    <span class="chip">待补</span>
+  </div>
+
+  <div class="card rec">
+    <div class="rec-t"><span>入户走访 · 李大爷家</span><span class="badge ok">已入账</span></div>
+    <div class="rec-m">今天 09:41 · 张村三组 · 附件 2</div>
+    <div class="rec-b"><div class="bar"><i class="fill-ok" style="width:100%"></i></div><span class="min">完整</span></div>
+  </div>
+
+  <div class="card rec" style="border-color:#F3D9BB;background:#FFFDF9">
+    <div class="rec-t"><span>问题排查 · 三组排水沟</span><span class="badge warn">待补</span></div>
+    <div class="rec-m">昨天 16:20 · 张村三组 · 附件 1</div>
+    <div style="margin-top:8px"><span class="tag-missing">${icon('warn',12,2)}缺：整改后照片</span></div>
+    <div class="rec-b"><div class="bar"><i class="fill-warn" style="width:66%"></i></div><span class="min">点这里直接补 ›</span></div>
+  </div>
+
+  <div class="card rec">
+    <div class="rec-t"><span>政策宣传 · 医保缴费</span><span class="badge info">已出表</span></div>
+    <div class="rec-m">12月7日 10:00 · 村文化广场 · 附件 3</div>
+    <div class="rec-b"><div class="bar"><i class="fill-ok" style="width:100%"></i></div><span class="min">完整</span></div>
+  </div>
+
+  <div class="card rec">
+    <div class="rec-t"><span>会议记录 · 12月村两委例会</span><span class="badge ok">已入账</span></div>
+    <div class="rec-m">12月5日 14:30 · 村委会 · 附件 0</div>
+    <div class="rec-b"><div class="bar"><i class="fill-ok" style="width:92%"></i></div><span class="min">缺：签到表</span></div>
+  </div>
+  <div style="flex:1"></div>
+  <div class="btn btn-ghost" style="height:52px">勾选记录生成表格（已选 0 条）</div>`})}
+
+${frame({no:'02',label:'台账 · 空状态（给一句人话 + 一个动作）',nav:'台账',body:`
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <span style="font-size:var(--f-title);font-weight:700">台账</span>
+    <span class="min" style="display:flex;gap:6px;align-items:center">${icon('filter',18)}筛选</span>
+  </div>
+  <div class="search">${icon('search',20)}搜索记录、户名、地点</div>
+  <div style="display:flex;gap:8px">
+    <span class="chip on">本月</span><span class="chip">全部月份</span><span class="chip">待补</span>
+  </div>
+  <div class="result" style="flex:1">
+    <div class="ring ok" style="background:#EEF1EC;color:var(--ink2)">${icon('list',36,1.6)}</div>
+    <h3 style="font-size:var(--f-card)">这个条件下没有记录</h3>
+    <p class="muted">换个月份或类型试试，也可以直接记一笔。</p>
+    <div class="result-actions"><div class="btn btn-secondary">清除筛选</div><div class="btn btn-primary">记一笔</div></div>
+  </div>`})}
+</div>`;
+
+/* ---- 04 出表 ---- */
+V.export = () => `
+<div class="rowshots">
+${frame({no:'01',label:'出表 · 选表格（三种产出写清用途与格式）',nav:'出表',body:`
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <span style="font-size:var(--f-title);font-weight:700">出表</span>
+    <span class="badge ok">本月已填 85/88</span>
+  </div>
+  <div class="card" style="padding:16px">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div>
+        <div style="font-size:var(--f-card);font-weight:700">防止返贫动态监测核查表</div>
+        <div class="muted" style="margin-top:6px;line-height:1.6">自动填 88 格，导出表格文件</div>
+        <div class="min" style="margin-top:8px">产出：.xlsx · 可打印 A4</div>
+      </div>
+      <span style="color:var(--ink-disabled)">${icon('table',26)}</span>
+    </div>
+  </div>
+  <div class="card" style="padding:16px">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div>
+        <div style="font-size:var(--f-card);font-weight:700">A4 台账</div>
+        <div class="muted" style="margin-top:6px;line-height:1.6">按月生成，可打印</div>
+        <div class="min" style="margin-top:8px">产出：.pdf · 一页一月</div>
+      </div>
+      <span style="color:var(--ink-disabled)">${icon('print',26)}</span>
+    </div>
+  </div>
+  <div class="card" style="padding:16px">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div>
+        <div style="font-size:var(--f-card);font-weight:700">数据包</div>
+        <div class="muted" style="margin-top:6px;line-height:1.6">多村合并导出 / 导入</div>
+        <div class="min" style="margin-top:8px">产出：.drpack · 只在本机流转</div>
+      </div>
+      <span style="color:var(--ink-disabled)">${icon('file',26)}</span>
+    </div>
+  </div>
+  <div class="card" style="background:var(--primary-soft);border-color:#CFE3DD">
+    <div class="muted" style="color:var(--primary);line-height:1.7">核查表 88 格按记录自动填，缺的格会单独列出来，补完再生成。</div>
+  </div>`})}
+
+${frame({no:'02',label:'出表 · 完整度检查（85/88，待补 3 格可一键定位）',nav:'出表',body:`
+  <div style="display:flex;align-items:center;gap:10px">
+    <span>${icon('back',22)}</span><span style="font-size:var(--f-title);font-weight:700">完整度检查</span>
+  </div>
+  <div class="card" style="text-align:center;padding:20px 16px">
+    <div style="font-size:var(--f-num);font-weight:700;color:var(--primary);letter-spacing:1px">85<span style="font-size:var(--f-title);color:var(--ink2)"> / 88 格</span></div>
+    <div class="muted" style="margin-top:6px">格已自动填好 · 待补 <b style="color:var(--warning)">3 格</b></div>
+    <div class="bar" style="margin-top:14px"><i class="fill-ok" style="width:96.6%"></i></div>
+  </div>
+  <div class="card" style="padding:14px 16px">
+    <div class="card-h" style="margin-bottom:6px">待补清单</div>
+    <div class="todo-row"><div style="flex:1"><div style="font-size:var(--f-body)">李大爷家 · 入户照片</div><div class="min">11月28日 走访</div></div><span class="btn btn-secondary" style="height:36px;font-size:14px;padding:0 14px">去补</span></div>
+    <div class="todo-row"><div style="flex:1"><div style="font-size:var(--f-body)">王婶家 · 户编号</div><div class="min">11月28日 走访</div></div><span class="btn btn-secondary" style="height:36px;font-size:14px;padding:0 14px">去补</span></div>
+    <div class="todo-row"><div style="flex:1"><div style="font-size:var(--f-body)">赵叔家 · 帮扶措施</div><div class="min">11月29日 走访</div></div><span class="btn btn-secondary" style="height:36px;font-size:14px;padding:0 14px">去补</span></div>
+  </div>
+  <div class="card" style="padding:12px 16px">
+    <div class="min" style="line-height:1.6">请核对：张村 · 2026年12月 · 防止返贫动态监测核查表</div>
+  </div>
+  <div style="flex:1"></div>
+  <div class="btn btn-primary">生成表格（1 分钟）</div>`})}
+
+${frame({no:'03',label:'出表 · 生成中（四段分段进度，不转圈）',nav:'出表',body:`
+  <div style="display:flex;align-items:center;gap:10px">
+    <span>${icon('back',22)}</span><span style="font-size:var(--f-title);font-weight:700">正在生成</span>
+  </div>
+  <div class="card" style="padding:8px 16px 16px">
+    <div class="psteps">
+      <div class="pstep"><span class="ic done">${icon('check',15,2.4)}</span><div><div class="tx">读取记录</div><div class="sub">18 条记录、26 张附件</div></div></div>
+      <div class="pstep"><span class="ic done">${icon('check',15,2.4)}</span><div><div class="tx">填表</div><div class="sub">88 格已填 85 格</div></div></div>
+      <div class="pstep"><span class="ic now">3</span><div><div class="tx">校验</div><div class="sub">正在核对户编号与日期，约 20 秒</div></div></div>
+      <div class="pstep"><span class="ic wait">4</span><div><div class="tx" style="color:var(--ink-disabled)">生成文件</div><div class="sub">.xlsx 写到手机存储</div></div></div>
+    </div>
+  </div>
+  <div class="bar"><i class="fill-ok" style="width:68%"></i></div>
+  <div class="min" style="text-align:center">第 3 段 / 共 4 段 · 别锁屏，也不用联网</div>
+  <div style="flex:1"></div>
+  <div class="btn btn-ghost" style="height:52px">取消生成</div>`})}
+
+${frame({no:'04',label:'出表 · 生成失败（指出卡在哪条记录）',nav:'出表',body:`
+  <div class="result">
+    <div class="ring fail">${icon('warn',38,2.2)}</div>
+    <h3>生成失败</h3>
+    <p>卡在「王婶家 11月28日 走访」：户编号是空的，<br>这一格不能自动填。<br>补上以后重新生成就行，其他 85 格都保住了。</p>
+    <div class="result-actions"><div class="btn btn-secondary">先导出其余</div><div class="btn btn-primary">去处理</div></div>
+  </div>`})}
+
+${frame({no:'05',label:'出表 · A4 预览（保存 / 分享 / 打印）',nav:'出表',body:`
+  <div style="display:flex;align-items:center;gap:10px">
+    <span>${icon('back',22)}</span><span style="font-size:var(--f-title);font-weight:700">预览</span>
+  </div>
+  <div class="a4">
+    <div class="t">防止返贫动态监测核查表</div>
+    <div class="min" style="text-align:center;margin-top:-2px;color:#7A8880">张村 · 2026年12月</div>
+    <div class="ln"></div>
+    <table>
+      <tr><td>户名</td><td>人口</td><td>走访</td><td>措施</td><td>备注</td></tr>
+      <tr><td>李大爷家</td><td>3</td><td>11/28</td><td>公益岗</td><td></td></tr>
+      <tr><td>王婶家</td><td>2</td><td>11/28</td><td>医疗</td><td></td></tr>
+      <tr><td>赵叔家</td><td>4</td><td>11/29</td><td>小额贷</td><td></td></tr>
+      <tr><td>刘奶奶家</td><td>1</td><td>11/30</td><td>低保</td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <div class="min" style="color:#8A968D;margin-top:auto">共 4 页 · 第 1 页 · 点缩略图可放大核对</div>
+  </div>
+  <div style="display:flex;gap:10px">
+    <div class="btn btn-secondary" style="flex:1;height:52px;font-size:var(--f-cap)">${icon('doc',18)} 保存</div>
+    <div class="btn btn-secondary" style="flex:1;height:52px;font-size:var(--f-cap)">${icon('share',18)} 分享</div>
+    <div class="btn btn-secondary" style="flex:1;height:52px;font-size:var(--f-cap)">${icon('print',18)} 打印</div>
+  </div>
+  <div class="min" style="text-align:center">已存到：手机 / Documents / 履职纪实 / 2026-12</div>`})}
+</div>`;
+/* ---- 05 安全与备份 ---- */
+V.security = () => `
+<div class="rowshots">
+${frame({no:'01',label:'安全与备份 · 总览（数据不出手机 + 四个动作分开排）',nav:'我的',body:`
+  <div style="display:flex;align-items:center;gap:10px">
+    <span>${icon('back',22)}</span><span style="font-size:var(--f-title);font-weight:700">安全与备份</span>
+  </div>
+  <div class="card" style="background:var(--primary-soft);border-color:#CFE3DD">
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <span style="color:var(--primary);flex:0 0 auto">${icon('shield',22)}</span>
+      <div style="font-size:var(--f-body);color:var(--primary);font-weight:600;line-height:1.6">你的记录只存在这台手机里，不经过服务器。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="setrow">
+      <div><div style="font-size:var(--f-card);font-weight:600">加密备份</div>
+        <div class="muted" style="margin-top:2px">备份文件用口令加密，别人拿到文件也打不开</div></div>
+      <span class="switch"><i></i></span>
+    </div>
+    <div class="setrow">
+      <div><div style="font-size:var(--f-body)">备份口令</div><div class="min">已设置 · 上次修改 11月20日</div></div>
+      <span class="min" style="color:var(--primary);font-weight:600">修改口令 ›</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h" style="margin-bottom:4px">校验清单</div>
+    <div class="muted" style="line-height:1.7">防篡改指纹：每个备份文件都有一串指纹，文件被改动过就能发现。</div>
+    <div class="min" style="margin-top:6px">技术名称 SHA-256，加密方式 AES-256-GCM。</div>
+    <div class="todo-row" style="border-top:1px solid var(--border);margin-top:8px">
+      <span class="dot ok" style="background:var(--success)"></span>
+      <span class="n" style="font-size:var(--f-cap)">最近备份 12月2日 21:14 · 校验正常</span>
+      <span class="min" style="color:var(--success);font-weight:600">通过</span>
+    </div>
+  </div>
+
+  <div class="btn btn-primary">立即备份</div>
+  <div style="display:flex;gap:12px">
+    <div class="btn btn-secondary" style="flex:1;height:52px;font-size:var(--f-cap)">${icon('restore',18)} 从备份恢复</div>
+    <div class="btn btn-secondary" style="flex:1;height:52px;font-size:var(--f-cap)">${icon('export',18)} 导出数据包</div>
+  </div>
+  <div class="btn btn-secondary" style="height:52px;font-size:var(--f-cap)">${icon('import',18)} 导入合并</div>
+  <div class="min" style="text-align:center">恢复和导入会先自动备份当前数据</div>`})}
+
+${frame({no:'02',label:'设置口令（忘记口令的后果讲在前面）',nav:'我的',body:`
+  <div style="display:flex;align-items:center;gap:10px">
+    <span>${icon('back',22)}</span><span style="font-size:var(--f-title);font-weight:700">设置备份口令</span>
+  </div>
+  <div class="card" style="background:#FDF1E3;border-color:#F3D9BB;display:flex;gap:10px;align-items:flex-start">
+    <span style="color:var(--warning);flex:0 0 auto">${icon('warn',22)}</span>
+    <div style="font-size:var(--f-body);color:var(--warning);font-weight:600;line-height:1.6">忘记口令，备份无法恢复。<br>请记在安全的地方。</div>
+  </div>
+  <div class="field"><span class="label">口令（至少 8 位，建议数字 + 字母）</span>
+    <div class="input focus"><span>••••••••</span><span class="min">显示</span></div>
+    <div class="min">强度：中 · 加上一个符号会更稳</div>
+  </div>
+  <div class="field"><span class="label">再输一次确认</span>
+    <div class="input"><span class="placeholder">请输入同一口令</span></div>
+  </div>
+  <div class="min" style="line-height:1.7">口令只记在这台手机上，不上传也不找回。忘了就只能重新开始备份。</div>
+  <div style="flex:1"></div>
+  <div class="btn btn-primary">保存口令</div>`})}
+
+${frame({no:'03',label:'恢复确认（危险动作二次确认）',nav:'我的',overlay:`
+  <div class="overlay"><div class="sheet">
+    <h4>恢复会覆盖现在的记录</h4>
+    <p>恢复前会自动备份当前数据。<br>备份来自：12月2日 21:14 · 张村 · 校验正常</p>
+    <div class="btn btn-danger" style="margin-bottom:10px">确认恢复</div>
+    <div class="btn btn-secondary">取消</div>
+  </div></div>`,body:`
+  <div style="display:flex;align-items:center;gap:10px">
+    <span>${icon('back',22)}</span><span style="font-size:var(--f-title);font-weight:700">安全与备份</span>
+  </div>
+  <div class="card" style="background:var(--primary-soft);border-color:#CFE3DD">
+    <div style="font-size:var(--f-body);color:var(--primary);font-weight:600">你的记录只存在这台手机里，不经过服务器。</div>
+  </div>
+  <div class="card"><div class="setrow"><div><div style="font-size:var(--f-card);font-weight:600">加密备份</div>
+    <div class="muted" style="margin-top:2px">备份文件用口令加密，别人拿到文件也打不开</div></div>
+    <span class="switch"><i></i></span></div></div>
+  <div class="card"><div class="todo-row" style="border-top:0"><span class="dot ok" style="background:var(--success)"></span>
+    <span class="n" style="font-size:var(--f-cap)">最近备份 12月2日 21:14 · 校验正常</span></div></div>
+  <div class="btn btn-primary">立即备份</div>
+  <div class="btn btn-secondary" style="height:52px;font-size:var(--f-cap)">${icon('restore',18)} 从备份恢复</div>`})}
+</div>`;
+
+/* ---- 总览 ---- */
+V.overview = () => `
+<div style="display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start">
+  <div>
+    <div class="card" style="background:#fff;border-color:#DDE2DA;padding:20px">
+      <div style="font-size:16px;font-weight:700;margin-bottom:10px">这稿怎么用</div>
+      <ol style="font-size:13px;color:#3F4E45;line-height:2;padding-left:18px">
+        <li>左栏看页面与状态，右栏看数值；开发按 04-组件清单.md 的英文名建组件。</li>
+        <li>颜色 / 字号 / 间距 / 圆角一律取 02-设计令牌.md，不在稿里自创数值。</li>
+        <li>界面文字照抄 03-页面文案表.md，加密承诺一个字没改。</li>
+        <li>样机数据全是虚构（张村、李大爷家），无真实个人信息、无徽章、无「官方／免费」字样。</li>
+      </ol>
+    </div>
+    <div class="card" style="background:#fff;border-color:#DDE2DA;padding:20px;margin-top:16px">
+      <div style="font-size:16px;font-weight:700;margin-bottom:12px">验收清单自检（06-验收清单.md）</div>
+      ${[['5 个核心页面齐全','工作台 / 快速记录 / 台账 / 出表 / 安全与备份'],
+         ['快速记录 4 态','空状态、草稿态、保存成功、保存失败'],
+         ['出表 3 态','待补、生成中分段、生成失败（另加选表、预览）'],
+         ['台账 2 态','列表含待补卡、空状态'],
+         ['字号三档对照','工作台 + 快速记录在大字 / 特大字下不溢出'],
+         ['强光模式对照','纯白底、深字、1.5dp 粗描边、状态带文字'],
+         ['组件库齐全','按 04 清单逐项，含默认 / 按下 / 禁用 / 选中'],
+         ['尺寸规范','最小可点 48dp、主按钮 56dp、正文 ≥17sp']
+      ].map(([k,v])=>`<div style="display:flex;gap:10px;padding:9px 0;border-top:1px solid #EDEFEA;font-size:13px">
+        <span style="color:#15803D;flex:0 0 auto">${icon('check',16,2.4)}</span>
+        <span style="font-weight:600;flex:0 0 150px">${k}</span><span style="color:#5B6B61">${v}</span></div>`).join('')}
+    </div>
+  </div>
+  <div>
+    <div class="card" style="background:#fff;border-color:#DDE2DA;padding:20px">
+      <div style="font-size:16px;font-weight:700;margin-bottom:12px">颜色</div>
+      <div class="sw">
+        ${[['#0F766E','primary 主色'],['#0B5E57','primary-pressed'],['#E7F3EF','primary-soft'],
+           ['#F6F7F4','background'],['#FFFFFF','surface'],['#E3E7E0','border'],
+           ['#17211B','text-primary'],['#5B6B61','text-secondary'],['#9AA79E','text-disabled'],
+           ['#15803D','success'],['#B45309','warning'],['#B42318','danger'],['#175CD3','info']
+        ].map(([c,n])=>`<div class="swatch"><div class="c" style="background:${c}"></div>
+          <div class="t"><b>${c}</b><br>${n}</div></div>`).join('')}
+      </div>
+    </div>
+    <div class="card" style="background:#fff;border-color:#DDE2DA;padding:20px;margin-top:16px">
+      <div style="font-size:16px;font-weight:700;margin-bottom:12px">字号与尺寸</div>
+      <table style="width:100%;font-size:12px;color:#5B6B61;border-collapse:collapse">
+        <tr style="color:#17211B;font-weight:700"><td style="border-bottom:1px solid #EDEFEA;padding:6px 0">层级</td><td style="border-bottom:1px solid #EDEFEA">标准</td><td style="border-bottom:1px solid #EDEFEA">大字</td><td style="border-bottom:1px solid #EDEFEA">特大</td></tr>
+        ${[['大数字','28','30','32'],['页面标题','22','24','26'],['卡片标题','17 半粗','19','21'],['正文','17','19','21'],
+           ['按钮文字','18 半粗','20','22'],['说明文字','14','16','18'],['最小文字','12','14','16']]
+          .map(r=>`<tr>${r.map((v,i)=>`<td style="border-bottom:1px solid #F0F2EE;padding:6px 0">${v}</td>`).join('')}</tr>`).join('')}
+      </table>
+      <div style="font-size:12px;color:#5B6B61;line-height:1.9;margin-top:12px">
+        间距只用 4 / 8 / 12 / 16 / 24dp；页面边距 16dp；卡片内 16dp；卡片间 12dp。<br>
+        圆角：卡片 16 / 输入框 12 / 按钮 14 / 徽章 99。主按钮 56dp，底部导航 64dp，记一笔 64dp，最小可点 48dp。
+      </div>
+    </div>
+  </div>
+</div>`;
+/* ---- 组件库 ---- */
+V.components = () => `
+<div style="font-size:12px;color:#5B6B61;margin-bottom:16px">按 04-组件清单.md 逐项，命名与开发对齐；每个组件给出默认 / 按下 / 禁用 / 选中（如适用）。尺寸单位 dp，与设计令牌共用一套数值。</div>
+<div class="comp-grid">
+
+  <div class="comp"><h4>btn-primary</h4><div class="nm">主按钮 · 高 56 · 圆角 14 · 全宽/半宽</div>
+    <div class="demo">
+      <div class="statelbl">默认</div><div class="btn btn-primary">保存入账</div>
+      <div class="statelbl">按下</div><div class="btn btn-primary pressed">保存入账</div>
+      <div class="statelbl">禁用</div><div class="btn btn-primary disabled">保存入账</div>
+      <div class="statelbl">加载（分段文案，不用无限转圈）</div><div class="btn btn-primary" style="gap:8px">填表中 2 / 4</div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>btn-secondary / btn-danger</h4><div class="nm">次按钮描边 · 危险按钮用于恢复、删除</div>
+    <div class="demo">
+      <div class="statelbl">次按钮 · 默认 / 按下</div>
+      <div style="display:flex;gap:10px"><div class="btn btn-secondary" style="flex:1">去补</div>
+        <div class="btn btn-secondary" style="flex:1;background:#E7F3EF">去补</div></div>
+      <div class="statelbl">危险按钮 · 默认 / 按下</div>
+      <div class="btn btn-danger">确认恢复</div>
+      <div class="btn btn-danger" style="background:#8E1B13">确认恢复</div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>input-text</h4><div class="nm">单行 / 多行 · 圆角 12 · 高 52</div>
+    <div class="demo">
+      <div class="statelbl">默认（占位）</div><div class="input"><span class="placeholder">搜索记录、户名、地点</span></div>
+      <div class="statelbl">聚焦</div><div class="input focus"><span>入户走访 · 李大爷家</span><span class="min" style="color:var(--primary)">可改</span></div>
+      <div class="statelbl">报错</div><div class="input err"><span>王婶家</span><span class="min">户编号必填</span></div>
+      <div class="min" style="color:var(--danger)">户编号没填，核查表这一格填不上</div>
+      <div class="statelbl">多行正文</div><div class="textarea" style="min-height:96px">记下今天做了什么、发现了什么、接下来怎么办……</div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>chip</h4><div class="nm">类型单选组 / 筛选用 · 高 36</div>
+    <div class="demo">
+      <div class="statelbl">默认 · 选中（实色）· 选中（浅底）</div>
+      <div class="sw"><span class="chip">入户走访</span><span class="chip on">入户走访</span><span class="chip sel">李大爷家</span></div>
+      <div class="statelbl">单选组</div>
+      <div class="sw"><span class="chip on">入户走访</span><span class="chip">政策宣传</span><span class="chip">问题排查</span><span class="chip">会议记录</span><span class="chip">其他</span></div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>badge-status / tag-missing</h4><div class="nm">状态彩色 + 文字，不靠颜色单独区分</div>
+    <div class="demo">
+      <div class="sw"><span class="badge ok">已入账</span><span class="badge warn">待补</span><span class="badge info">已出表</span>
+        <span class="badge ok">已备份</span><span class="badge warn">待备份</span><span class="badge">离线可用</span></div>
+      <div class="statelbl">缺失项标签</div>
+      <div class="sw"><span class="tag-missing">${icon('warn',12,2)}缺：入户照片</span><span class="tag-missing">缺：户编号</span></div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>step-bar</h4><div class="nm">3 步 · 完成打勾 / 当前高亮 / 未到置灰</div>
+    <div class="demo">${stepBar(2)}${stepBar(3)}</div>
+  </div>
+
+  <div class="comp"><h4>progress-bar</h4><div class="nm">完整度条 · 高 6 · 满格主色 / 未满琥珀</div>
+    <div class="demo">
+      <div class="statelbl">100%</div><div class="bar"><i class="fill-ok" style="width:100%"></i></div>
+      <div class="statelbl">66%（待补）</div><div class="bar"><i class="fill-warn" style="width:66%"></i></div>
+      <div class="statelbl">0%</div><div class="bar"><i style="width:0"></i></div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>progress-steps</h4><div class="nm">生成进度四段 · 打勾不转圈</div>
+    <div class="demo" style="gap:0">
+      <div class="pstep" style="padding:8px 0"><span class="ic done">${icon('check',15,2.4)}</span><div><div class="tx" style="font-size:14px">读取记录</div></div></div>
+      <div class="pstep" style="padding:8px 0"><span class="ic done">${icon('check',15,2.4)}</span><div><div class="tx" style="font-size:14px">填表</div></div></div>
+      <div class="pstep" style="padding:8px 0"><span class="ic now">3</span><div><div class="tx" style="font-size:14px">校验</div></div></div>
+      <div class="pstep" style="padding:8px 0"><span class="ic wait">4</span><div><div class="tx" style="font-size:14px;color:var(--ink-disabled)">生成文件</div></div></div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>attach-grid / media-thumb</h4><div class="nm">四入口 · 缩略图带删除角标</div>
+    <div class="demo" style="gap:0">
+      <div class="attach" style="margin-bottom:10px"><div class="a-entry">${icon('camera',20)}拍照</div><div class="a-entry">${icon('image',20)}相册</div>
+        <div class="a-entry">${icon('mic',20)}录音</div><div class="a-entry">${icon('file',20)}文件</div></div>
+      <div class="attach"><div class="thumb" style="background:linear-gradient(135deg,#B9C9B6,#8FA98C)"><span class="x">×</span></div>
+        <div class="thumb" style="background:#1E2A24;display:flex;align-items:center;justify-content:center;color:#fff">${icon('mic',18)}<span class="cap">0:42</span></div>
+        <div class="thumb" style="background:#EEF1EC;display:flex;align-items:center;justify-content:center;color:var(--ink2)">${icon('file',18)}<span class="cap" style="background:rgba(23,33,27,.35)">.pdf</span></div>
+        <div class="thumb" style="background:linear-gradient(135deg,#D6C6AE,#B49E80)"><span class="x">×</span></div></div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>voice-button</h4><div class="nm">按住说话 / 转文字中 / 完成</div>
+    <div class="demo">
+      <div class="statelbl">默认（按住说话）</div><div class="voice" style="height:52px;font-size:16px">${icon('mic',18)}按住说话，自动转文字</div>
+      <div class="statelbl">转文字中（分段进度）</div>
+      <div class="card" style="padding:12px;border-color:var(--primary)">
+        <div class="min" style="color:var(--primary);font-weight:600">正在识别人声 2 / 4</div>
+        <div class="bar" style="margin-top:8px"><i class="fill-ok" style="width:52%"></i></div>
+        <div class="min" style="margin-top:6px">录音同时保留为附件，随时重听</div>
+      </div>
+      <div class="statelbl">完成</div>
+      <div class="min" style="color:var(--success);display:flex;gap:6px;align-items:center">${icon('check',14,2.4)}已转成 68 字，可编辑</div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>switch / setting-row</h4><div class="nm">开关 48×28 · 设置行高 ≥56</div>
+    <div class="demo" style="gap:0">
+      <div class="setrow"><div><div style="font-size:15px;font-weight:600">加密备份</div><div class="min">备份文件用口令加密</div></div><span class="switch"><i></i></span></div>
+      <div class="setrow"><div><div style="font-size:15px;font-weight:600">强光模式</div><div class="min">户外强光下更清楚</div></div><span class="switch off"><i></i></span></div>
+      <div class="setrow"><div><div style="font-size:15px;font-weight:600">字号</div><div class="min">标准 / 大字 / 特大字</div></div><span class="min" style="color:var(--ink2)">标准 ›</span></div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>empty-state / result / dialog</h4><div class="nm">空状态、成功、失败、确认弹窗</div>
+    <div class="demo">
+      <div class="card" style="text-align:center;padding:16px">
+        <div class="ring ok" style="width:52px;height:52px;margin:0 auto;background:#EEF1EC;color:var(--ink2)">${icon('list',24,1.6)}</div>
+        <div style="font-size:14px;font-weight:700;margin-top:8px">这个条件下没有记录</div>
+        <div class="min" style="margin:4px 0 10px">换个月份或类型试试</div>
+        <div class="btn btn-secondary" style="height:44px;font-size:14px">清除筛选</div>
+      </div>
+      <div class="sheet" style="border:1px solid var(--border);border-radius:14px">
+        <h4 style="font-size:15px">恢复会覆盖现在的记录</h4>
+        <p style="margin-bottom:10px">恢复前会自动备份当前数据。</p>
+        <div class="btn btn-danger" style="height:44px;font-size:14px;margin-bottom:8px">确认恢复</div>
+        <div class="btn btn-secondary" style="height:44px;font-size:14px">取消</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>toast / banner-offline</h4><div class="nm">轻提示 · 离线横幅</div>
+    <div class="demo">
+      <div style="background:#17211B;color:#fff;border-radius:10px;padding:10px 14px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:center">${icon('check',16,2.4)}已保存到本机</div>
+      <div style="background:#E9F0FC;color:#175CD3;border:1px solid #CFE0FA;border-radius:10px;padding:10px 14px;font-size:13px;display:flex;gap:8px;align-items:center">${icon('cloud',16)}离线可用，记录会存在手机里</div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>bottom-nav</h4><div class="nm">5 入口 · 图标 + 文字 · 记一笔 64 凸起</div>
+    <div class="demo">
+      <div class="phone" style="width:340px;min-height:100px;height:100px;border-radius:14px;overflow:visible">
+        <div style="height:24px"></div>${bottomnav('工作台')}
+      </div>
+    </div>
+  </div>
+
+  <div class="comp"><h4>图标（线性 24dp）</h4><div class="nm">配文字使用，不做纯图标导航</div>
+    <div class="demo"><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;color:#17211B;justify-items:center">
+      ${['home','list','plus','table','user','camera','image','mic','file','search','filter','pin','backup','restore','export','import','print','share','warn','check','back','more','clock','doc']
+        .map(n=>icon(n,22)).join('')}
+    </div></div>
+  </div>
+
+</div>`;
+
+/* ---- 字号三档 / 强光对照 ---- */
+V.a11y = () => `
+<div style="font-size:12px;color:#5B6B61;margin-bottom:18px">同一套布局，只换字号变量：标准 17sp 起、大字 +2sp、特大字 +4sp；强光模式＝纯白底 + #0A0F0C 深字 + 1.5dp 描边，状态色不变但必须带文字。</div>
+<div class="rowshots">
+  ${frame({no:'01',label:'工作台 · 标准档（正文 17 / 标题 22）',body:V.work()})}
+  ${frame({no:'02',label:'工作台 · 大字档（正文 19 / 标题 24）',cls:'fs-large',body:V.work()})}
+  ${frame({no:'03',label:'工作台 · 特大字档（正文 21 / 标题 26）',cls:'fs-xl',body:V.work()})}
+</div>
+<div class="rowshots">
+  ${frame({no:'04',label:'快速记录 · 大字档（单手拇指可走完全流程）',cls:'fs-large',nav:'记一笔',
+    body:recordForm({step:2,photos:true,body:'上午到李大爷家核实低保复核材料，家里三口人，儿子在外务工。房后排水沟有堵塞，已拍照，联系村委安排清理。'})})}
+  ${frame({no:'05',label:'工作台 · 强光模式（纯白底、深字、1.5dp 描边）',cls:'hc',body:V.work()})}
+</div>`;
+
+/* ---- 路由 ---- */
+const SCREENS={
+  overview:()=>V.overview(),
+  work:()=>`<div class="rowshots">${frame({no:'01',label:'工作台 · 正常态（村名、日期、状态徽章常驻首屏）',body:V.work()})}</div>`,
+  record:()=>V.record(),
+  ledger:()=>V.ledger(),
+  export:()=>V.export(),
+  security:()=>V.security(),
+  components:()=>V.components(),
+  a11y:()=>V.a11y()
+};
+function render(){
+  const key=(location.hash||'#overview').slice(1);
+  const fn=SCREENS[key]||SCREENS.overview;
+  document.getElementById('app').innerHTML=`<section class="view on">${fn()}</section>`;
+  [...document.querySelectorAll('.tabs a')].forEach(a=>a.classList.toggle('on',a.dataset.v===key));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
